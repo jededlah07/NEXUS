@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "812335086237-rlm3gaeb30urprs4el77vr0567ftl0ie.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nexusmeet",
+            "certificate_hash": "a6dfeabeb378b6283050a37c6384cc80a52a5149"
+          }
+        },
+        {
           "client_id": "812335086237-cke9b4fpdhv76l6eoqh2fk444gdie9mn.apps.googleusercontent.com",
           "client_type": 3
         }

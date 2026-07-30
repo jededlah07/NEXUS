@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../models/usuario_model.dart';
 
 import '../../services/auth_service.dart';
 import '../../features/auth/pages/login_page.dart';
+
+import '../language/language_provider.dart';
 
 class AppDrawer extends StatelessWidget {
   final UsuarioModel usuario;
@@ -27,6 +30,8 @@ class AppDrawer extends StatelessWidget {
     final theme = Theme.of(context);
 
     final colors = theme.colorScheme;
+
+    final language = context.watch<LanguageProvider>();
 
     return Drawer(
       backgroundColor: colors.surface,
@@ -124,7 +129,7 @@ class AppDrawer extends StatelessWidget {
 
                 icono: Icons.home_outlined,
 
-                titulo: "Inicio",
+                titulo: language.tr('home'),
               ),
 
               _itemMenu(
@@ -134,7 +139,7 @@ class AppDrawer extends StatelessWidget {
 
                 icono: Icons.groups_outlined,
 
-                titulo: "Mis círculos",
+                titulo: language.tr('myCircles'),
               ),
 
               Divider(color: colors.outlineVariant),
@@ -146,7 +151,7 @@ class AppDrawer extends StatelessWidget {
 
                 icono: Icons.event_outlined,
 
-                titulo: "Eventos",
+                titulo: language.tr('events'),
               ),
 
               _itemMenu(
@@ -156,7 +161,7 @@ class AppDrawer extends StatelessWidget {
 
                 icono: Icons.folder_outlined,
 
-                titulo: "Materiales",
+                titulo: language.tr('materials'),
               ),
 
               _itemMenu(
@@ -166,7 +171,18 @@ class AppDrawer extends StatelessWidget {
 
                 icono: Icons.attach_money,
 
-                titulo: "Gastos",
+                titulo: language.tr('expenses'),
+              ),
+
+              // NUEVO SENSOR
+              _itemMenu(
+                context,
+
+                pagina: 9,
+
+                icono: Icons.sensors_outlined,
+
+                titulo: language.tr('sensors'),
               ),
 
               Divider(color: colors.outlineVariant),
@@ -178,13 +194,13 @@ class AppDrawer extends StatelessWidget {
 
                 icono: Icons.settings_outlined,
 
-                titulo: "Configuración",
+                titulo: language.tr('settings'),
               ),
 
               ListTile(
                 leading: Icon(Icons.logout, color: colors.error),
 
-                title: const Text("Cerrar sesión"),
+                title: Text(language.tr('logout')),
 
                 onTap: () async {
                   final confirmar = await showDialog<bool>(
@@ -192,34 +208,38 @@ class AppDrawer extends StatelessWidget {
 
                     builder: (_) {
                       return AlertDialog(
-                        title: const Text("Cerrar sesión"),
+                        title: Text(language.tr('logout')),
 
-                        content: const Text("¿Deseas cerrar tu sesión?"),
+                        content: Text(language.tr('logoutQuestion')),
 
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(context, false),
 
-                            child: const Text("Cancelar"),
+                            child: Text(language.tr('cancel')),
                           ),
 
                           FilledButton(
                             onPressed: () => Navigator.pop(context, true),
 
-                            child: const Text("Cerrar sesión"),
+                            child: Text(language.tr('logout')),
                           ),
                         ],
                       );
                     },
                   );
 
-                  if (confirmar != true) return;
+                  if (confirmar != true) {
+                    return;
+                  }
 
                   final auth = AuthService();
 
                   await auth.logout();
 
-                  if (!context.mounted) return;
+                  if (!context.mounted) {
+                    return;
+                  }
 
                   Navigator.pushAndRemoveUntil(
                     context,

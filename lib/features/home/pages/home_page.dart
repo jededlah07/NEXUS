@@ -19,6 +19,11 @@ import '../../eventos/pages/eventos_generales_page.dart';
 import '../../materiales/pages/materiales_generales_page.dart';
 import '../../gastos/pages/gastos_generales_page.dart';
 
+import 'package:provider/provider.dart';
+
+import '../../../core/language/language_provider.dart';
+
+
 class _EventoInicio {
   final EventoModel evento;
   final int circuloId;
@@ -445,7 +450,7 @@ class _HomePageState extends State<HomePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Hola, ${datos.usuario.nombre} 👋',
+                      'Hola, ${datos.usuario.nombre}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.headlineSmall?.copyWith(

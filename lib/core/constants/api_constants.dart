@@ -1,6 +1,6 @@
 class ApiConstants {
 
   static const String baseUrl =
-      "http://18.223.109.141/api";
+      "http://3.21.27.146/api";
 
 } 
